@@ -8,13 +8,13 @@ plugins {
 
 android {
     namespace = "com.example.alarm"
-    compileSdk = 34  // Keep this as 34 for now, we'll use compatible dependencies
+    compileSdk = 35  // Keep this as 34 for now, we'll use compatible dependencies
 
     defaultConfig {
-        applicationId = "com.example.alarm"
-        minSdk = 21
-        targetSdk = 34
-        versionCode = 1
+        applicationId = "com.salman.alarm"
+        minSdk = 23
+        targetSdk = 35
+        versionCode = 3
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -51,6 +51,10 @@ android {
 }
 
 dependencies {
+
+    // ✅ Use only one consistent version
+    implementation("com.google.android.gms:play-services-ads:24.6.0")
+
     implementation("androidx.media:media:1.6.0")
     implementation ("androidx.compose.material:material-icons-extended")
     implementation ("androidx.compose.material3:material3")
@@ -63,6 +67,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.preference:preference-ktx:1.2.1")
+    implementation(libs.play.services.ads.api)
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
